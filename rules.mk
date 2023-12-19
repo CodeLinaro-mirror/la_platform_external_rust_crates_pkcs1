@@ -10,6 +10,7 @@ MODULE_SRCS := \
 MODULE_RUST_EDITION := 2021
 MODULE_RUSTFLAGS += \
 	--cfg 'feature="alloc"' \
+	--cfg 'feature="pkcs8"' \
 	--cfg 'feature="zeroize"' \
 
 MODULE_LIBRARY_DEPS := \
