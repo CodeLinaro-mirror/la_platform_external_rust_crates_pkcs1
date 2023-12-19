@@ -35,19 +35,16 @@ rust_library_host {
     name: "libpkcs1",
     crate_name: "pkcs1",
     cargo_env_compat: true,
-    cargo_pkg_version: "0.4.1",
+    cargo_pkg_version: "0.7.5",
     srcs: ["src/lib.rs"],
     edition: "2021",
     features: [
         "alloc",
-        "pkcs8",
         "zeroize",
     ],
     rustlibs: [
         "libder",
-        "libpkcs8",
         "libspki",
-        "libzeroize",
     ],
 }
 
@@ -55,19 +52,16 @@ rust_library_rlib {
     name: "libpkcs1_nostd",
     crate_name: "pkcs1",
     cargo_env_compat: true,
-    cargo_pkg_version: "0.4.1",
+    cargo_pkg_version: "0.7.5",
     srcs: ["src/lib.rs"],
     edition: "2021",
     features: [
         "alloc",
-        "pkcs8",
         "zeroize",
     ],
     rustlibs: [
         "libder_nostd",
-        "libpkcs8_nostd",
         "libspki_nostd",
-        "libzeroize_nostd",
     ],
     apex_available: [
         "//apex_available:platform",
