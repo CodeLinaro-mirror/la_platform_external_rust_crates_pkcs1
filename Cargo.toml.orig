@@ -1,6 +1,6 @@
 [package]
 name = "pkcs1"
-version = "0.4.1"
+version = "0.7.5"
 description = """
 Pure Rust implementation of Public-Key Cryptography Standards (PKCS) #1:
 RSA Cryptography Specifications Version 2.2 (RFC 8017)
@@ -12,24 +12,24 @@ categories = ["cryptography", "data-structures", "encoding", "no-std", "parser-i
 keywords = ["crypto", "key", "pem", "pkcs", "rsa"]
 readme = "README.md"
 edition = "2021"
-rust-version = "1.57"
+rust-version = "1.60"
 
 [dependencies]
-der = { version = "0.6", features = ["oid"], path = "../der" }
-spki = { version = "0.6", path = "../spki" }
+der = { version = "0.7", features = ["oid"] }
+spki = { version = "0.7" }
 
 # optional dependencies
-pkcs8 = { version = "0.9", optional = true, default-features = false, path = "../pkcs8" }
-zeroize = { version = "1", optional = true, default-features = false }
+pkcs8 = { version = "0.10", optional = true, default-features = false }
 
 [dev-dependencies]
-hex-literal = "0.3"
+const-oid = { version = "0.9", features = ["db"] } # TODO: path = "../const-oid"
+hex-literal = "0.4"
 tempfile = "3"
-const-oid = { version = "0.9", path = "../const-oid", features = ["db"] }
 
 [features]
-alloc = ["der/alloc", "pkcs8/alloc", "zeroize/alloc"]
-pem = ["alloc", "der/pem", "pkcs8/pem"]
+zeroize = ["der/zeroize"]
+alloc = ["der/alloc", "zeroize", "pkcs8?/alloc"]
+pem = ["alloc", "der/pem", "pkcs8?/pem"]
 std = ["der/std", "alloc"]
 
 [package.metadata.docs.rs]
